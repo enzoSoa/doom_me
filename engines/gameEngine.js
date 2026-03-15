@@ -46,7 +46,7 @@ export class GameEngine extends Engine {
         this.handleMouseMovements();
         this.handleInputs();
 
-        this.renderingEngine.render(scene);
+        this.renderingEngine.render(scene, this.camera.rayCast);
       });
 
       this.journal.log('game stopped with no errors')

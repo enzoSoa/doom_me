@@ -4,6 +4,11 @@ import {
 } from './utils/index.js';
 
 export const CANVAS_ID = 'screen';
+export const RENDER = {
+  SHOW_2D: true,
+  SHOW_3D: true,
+  WALL_COLOR_3D: 'green',
+};
 
 export const SECOND_IN_MS = 1000;
 export const TICKS_BY_SECONDS = 60;
@@ -57,4 +62,4 @@ export const CAMERA = {
   SHOW_RAY_CAST: true,
 };
 
-export const ANGLE_CHECK_STEP = 0.5;
+export const ANGLE_CHECK_STEP = 1;
