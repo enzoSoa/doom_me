@@ -46,13 +46,15 @@ export class InputEngine extends Engine {
   }
 
   #handleKeyDown({ key, repeat }) {
-    if (repeat) return;
+    if (!document.pointerLockElement || repeat) return;
 
     this.journal.log(`key down ${key}`);
     this.inputs[key] = true;
   }
 
   #handleKeyUp({ key }) {
+    if (!document.pointerLockElement) return;
+
     this.journal.log(`key up ${key}`);
     this.inputs[key] = false;
   }

@@ -28,18 +28,23 @@ export class RenderingEngine extends Engine {
 
   #render3d(rayCast) {
     this.journal.log(`rendering 3d scene with ${rayCast.length} rays`);
-    const rayWidth =  this.xResolution/rayCast.length;
+    const rayWidth =  Math.floor(this.xResolution/rayCast.length);
 
     rayCast.forEach((ray, index) => {
       if(!ray) return;
 
-      const heightFactor = ray.distance / CAMERA.RENDER_DISTANCE;
-      const rayHeight = this.yResolution * (1 - heightFactor);
+      const correctedDistance = ray.distance * Math.cos(ray.angle * (Math.PI / 180));
+      const distanceFactor = 1 - correctedDistance / CAMERA.RENDER_DISTANCE;
+      const rayHeight = this.yResolution * (RENDER.HEIGHT_OFFSET + distanceFactor);
 
       const x = rayWidth * index;
       const y = this.yResolution/2 - rayHeight/2;
 
-      this.renderingContext.fillStyle = RENDER.WALL_COLOR_3D; 
+      const r = RENDER.WALL_RED_3D * distanceFactor;
+      const g = RENDER.WALL_GREEN_3D * distanceFactor;
+      const b = RENDER.WALL_BLUE_3D * distanceFactor;
+
+      this.renderingContext.fillStyle = `rgb(${r}, ${g}, ${b})`; 
       this.renderingContext.fillRect(
         x,
         y,

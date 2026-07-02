@@ -15,7 +15,7 @@ export class Camera extends Prop {
       CAMERA.COLOR,
     );
 
-    this.angle = 0;
+    this.angle = CAMERA.INITIAL_ANGLE;
     this.collisionEngine = params.collisionEngine;
   }
 
@@ -56,7 +56,7 @@ export class Camera extends Prop {
     this.rayCast.forEach(ray => {
       if(!ray) return;
 
-      const redLevel = ray.distance / CAMERA.RENDER_DISTANCE * 255;
+      const redLevel = (1 - ray.distance / CAMERA.RENDER_DISTANCE) * 255;
       renderingContext.strokeStyle = `rgb(${redLevel}, 0, 255)`;
       renderingContext.beginPath();
       renderingContext.moveTo(this.x, this.y);
@@ -116,11 +116,17 @@ export class Camera extends Prop {
         0 :
         -1 + (2 * index) / (CAMERA.RAY_COUNT - 1);
 
-      return this.collisionEngine.angleBumpingWallVector(
-        { x: this.x, y: this.y },
-        this.angle + CAMERA.FOV / 2 * angleFactor,
-        CAMERA.RENDER_DISTANCE,
+      const rayAngle = CAMERA.FOV / 2 * angleFactor;
+      const angleBump = this.collisionEngine.angleBumpingWallVector(
+          { x: this.x, y: this.y },
+          this.angle + rayAngle,
+          CAMERA.RENDER_DISTANCE
       );
+
+      return angleBump ? {
+        angle: rayAngle,
+        ...angleBump,
+      }: null;
     });
   }
 }
